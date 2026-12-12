@@ -85,7 +85,7 @@ def FilterImage(arg):
         296: 2,                    # Resolution unit (2 = dpi)
         271: fits_hdr['INSTRUME']  # Camera Maker
     }
-    tiff_output = Image.fromarray(tiff_data, mode="I;16")
+    tiff_output = Image.fromarray(tiff_data)
     tiff_output.save(
         fn[:-9]+outTiff,
         tiffinfo = tiff_info

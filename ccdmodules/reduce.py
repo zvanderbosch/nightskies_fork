@@ -254,7 +254,7 @@ def reducev(dnight, sets, flatname, curve, nightcals):
                     296: 2,                    # Resolution unit (2 = dpi)
                     271: f.header['INSTRUME']  # Camera Maker
                 }
-                tiff_output = Image.fromarray(tiff_data, mode="I;16")
+                tiff_output = Image.fromarray(tiff_data)
                 tiff_output.save(
                     f"{calsetp}tiff/{fnBase[:-4]}.tif",
                     tiffinfo = tiff_info
@@ -350,7 +350,7 @@ def reduceb(dnight, sets, flatname, curve):
                     296: 2,                    # Resolution unit (2 = dpi)
                     271: f.header['INSTRUME']  # Camera Maker
                 }
-                tiff_output = Image.fromarray(tiff_data, mode="I;16")
+                tiff_output = Image.fromarray(tiff_data)
                 tiff_output.save(
                     f"{calsetp}tiff/{fnBase[:-4]}.tif",
                     tiffinfo = tiff_info
