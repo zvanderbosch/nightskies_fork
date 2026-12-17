@@ -371,7 +371,7 @@ def calc_vertical_illuminance(mosaicDict, zoneRaster, gridPath, results):
         for i,mosaic in enumerate(mosaicListVert):
 
             # Calculate zonal stats
-            outputTable = f"{gridPath}skyvert{i}.dbf"
+            outputTable = f"{gridPath}skyvert{i}{-angle}.dbf"
             _ = arcpy.sa.ZonalStatisticsAsTable(
                 zoneRaster,"VALUE",mosaic,outputTable,"DATA","SUM"
             )
@@ -382,6 +382,10 @@ def calc_vertical_illuminance(mosaicDict, zoneRaster, gridPath, results):
             results[f'vert-{angle:03d}-{i}'] = row.getValue("SUM")
             vertIllum[i][j] = row.getValue("SUM")
             clear_memory([row,rows])
+
+            # Remove the output table
+            if arcpy.Exists(outputTable):
+                arcpy.management.Delete(outputTable)
 
     # Get min/max/mean vertical illuminance values and associated azimuth values
     for i in range(len(mosaicListVert)):
