@@ -10,15 +10,14 @@ import os
 import sys
 import time
 import json
-import base64
 import shutil
 import http.cookiejar
 
 # py3
 from urllib.parse import urlencode, quote
 from urllib.request import urlopen, Request
-from urllib.request import HTTPCookieProcessor, build_opener, install_opener
-from urllib.error import HTTPError
+from urllib.request import HTTPCookieProcessor
+from urllib.request import build_opener, install_opener
 from astropy.io import fits
 
 # local imports

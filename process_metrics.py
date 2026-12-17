@@ -331,6 +331,7 @@ if __name__ == '__main__':
 
         # Execute first six processes
         p0.start(); update_progressbar(0,i)
+        p0.join() ; r0=q0.get(); update_progressbar(0,i,r0[0])
         p1.start(); update_progressbar(1,i)
         p2.start(); update_progressbar(2,i)
         p3.start(); update_progressbar(3,i)
@@ -340,7 +341,6 @@ if __name__ == '__main__':
         p3.join() ; r3=q3.get(); update_progressbar(3,i,r3[0])
         p4.join() ; r4=q4.get(); update_progressbar(4,i,r4[0])
         p2.join() ; r2=q2.get(); update_progressbar(2,i,r2[0])
-        p0.join() ; r0=q0.get(); update_progressbar(0,i,r0[0])
         p1.join() ; r1=q1.get(); update_progressbar(1,i,r1[0])
 
         # Get metrics from returned results
