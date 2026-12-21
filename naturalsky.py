@@ -1291,7 +1291,7 @@ class MosaicAnalysis(_MosaicAnalysis):
 
             # Determine which mosaic to analyze
             if mosaicName == 'median':
-                inRaster = arcpy.sa.Raster(f"skybrightf") # Masked
+                inRaster = self.masked_mosaic # Terrain-masked
             if mosaicName == 'skyglow':
                 inRaster = arcpy.sa.Raster(f"{skyglowsetp}anthlightnl") # Masked
 
